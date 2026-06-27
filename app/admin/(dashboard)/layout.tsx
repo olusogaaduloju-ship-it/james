@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { LayoutDashboard, FileText, Settings, LogOut, ArrowLeft } from 'lucide-react';
 
+import { SignOutButton } from '@/components/SignOutButton';
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-black flex w-full relative z-20">
@@ -31,10 +33,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <ArrowLeft size={18} />
             <span className="font-medium text-sm">Back to Site</span>
           </Link>
-          <button className="flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors w-full text-left">
-            <LogOut size={18} />
-            <span className="font-medium text-sm">Sign Out</span>
-          </button>
+          <SignOutButton />
         </div>
       </aside>
 

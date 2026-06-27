@@ -21,7 +21,6 @@ export default function Navbar() {
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
     { href: '/blog', label: 'Journal' },
-    { href: '/admin', label: 'Admin' },
     { href: '/contact', label: 'Contact' },
   ];
 
