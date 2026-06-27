@@ -1,0 +1,6 @@
+{
+  "name": "Editorial Magazine Blog",
+  "description": "A responsive editorial magazine style blog with home, about, dynamic blog posts, and contact pages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #050505;
+  --color-canvas-ash: #1C1C1E;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-surface-hover: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-glow: rgba(255, 255, 255, 0.2);
+  --color-primary: #FFFFFF;
+  --color-secondary: #999999;
+  --color-accent: #666666;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space);
+}
+
+@keyframes breathe {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-breathing {
+  background: linear-gradient(
+    -45deg,
+    #000000,
+    #1A1A1E,
+    #5A5A66,
+    #9A9AA6,
+    #2A2A35,
+    #000000
+  );
+  background-size: 400% 400%;
+  animation: breathe 12s ease-in-out infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-primary font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+.glass-panel {
+  @apply bg-surface backdrop-blur-2xl border border-border rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.5)];
+}
+
+.glass-panel-hover {
+  @apply hover:bg-surface-hover hover:border-border-glow hover:-translate-y-1 transition-all duration-500;
+}
