@@ -8,10 +8,10 @@ export default async function AdminDashboard() {
   const posts = await getPosts();
 
   const stats = [
-    { label: 'Total Posts', value: posts.length.toString(), icon: FileText, change: '+2 this week' },
-    { label: 'Total Views', value: '12,450', icon: Eye, change: '+15% from last month' },
-    { label: 'Subscribers', value: '840', icon: Users, change: '+42 this week' },
-    { label: 'Readability Score', value: '92/100', icon: TrendingUp, change: 'Optimal' },
+    { label: 'Total Posts', value: posts.length.toString(), icon: FileText, change: 'Updated today' },
+    { label: 'Total Views', value: '0', icon: Eye, change: '0 this week' },
+    { label: 'Subscribers', value: '0', icon: Users, change: '0 this week' },
+    { label: 'Readability Score', value: 'N/A', icon: TrendingUp, change: 'Not enough data' },
   ];
 
   return (
@@ -64,7 +64,7 @@ export default async function AdminDashboard() {
                     <span className="px-2 py-1 bg-white/5 rounded-md border border-white/10 text-xs">{post.category}</span>
                   </td>
                   <td className="px-6 py-4 text-secondary">{post.date}</td>
-                  <td className="px-6 py-4 text-secondary font-mono">{Math.floor(Math.random() * 2000) + 120}</td>
+                  <td className="px-6 py-4 text-secondary font-mono">0</td>
                 </tr>
               ))}
             </tbody>

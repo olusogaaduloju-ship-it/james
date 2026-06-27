@@ -6,17 +6,40 @@ import { FadeIn } from '@/components/FadeIn';
 import { Save, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
+import { createPost } from '@/app/admin/actions';
+
 export default function NewPostPage() {
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
   const [excerpt, setExcerpt] = useState('');
   const [content, setContent] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
   const router = useRouter();
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    // For now we'll just go back
-    router.push('/admin/posts');
+    setIsSaving(true);
+    
+    const result = await createPost({
+      title,
+      slug,
+      excerpt,
+      content,
+      category: 'Culture', // Default category
+      imageUrl: '', // Default image will be handled by action
+      author: 'Admin',
+      readTime: '5 min read',
+      date: new Date().toISOString().split('T')[0]
+    });
+
+    setIsSaving(false);
+
+    if (result.success) {
+      router.push('/admin/posts');
+      router.refresh();
+    } else {
+      alert('Failed to create post: ' + result.error);
+    }
   };
 
   return (
@@ -94,9 +117,10 @@ export default function NewPostPage() {
             </Link>
             <button 
               type="submit"
-              className="bg-primary text-black px-8 py-3 rounded-xl text-sm font-medium hover:scale-105 transition-transform flex items-center gap-2 shadow-lg"
+              disabled={isSaving}
+              className="bg-primary text-black px-8 py-3 rounded-xl text-sm font-medium hover:scale-105 transition-transform flex items-center gap-2 shadow-lg disabled:opacity-50 disabled:hover:scale-100"
             >
-              <Save size={16} /> Save Post
+              <Save size={16} /> {isSaving ? 'Saving...' : 'Save Post'}
             </button>
           </div>
         </form>
