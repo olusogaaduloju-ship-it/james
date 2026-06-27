@@ -16,9 +16,9 @@ export default async function AdminPosts() {
             <h1 className="text-3xl font-display font-medium text-primary tracking-tight">Posts</h1>
             <p className="text-secondary text-sm mt-1">Manage your journal entries.</p>
           </div>
-          <button className="bg-primary text-black px-5 py-2.5 rounded-full text-sm font-medium hover:scale-105 transition-transform flex items-center gap-2 shadow-lg sm:w-auto w-full justify-center">
+          <Link href="/admin/posts/new" className="bg-primary text-black px-5 py-2.5 rounded-full text-sm font-medium hover:scale-105 transition-transform flex items-center gap-2 shadow-lg sm:w-auto w-full justify-center">
             <Plus size={16} /> New Post
-          </button>
+          </Link>
         </div>
       </FadeIn>
 
@@ -36,7 +36,7 @@ export default async function AdminPosts() {
       </FadeIn>
 
       <FadeIn delay={0.3}>
-        <div className="glass-panel rounded-2xl overflow-hidden glass-panel">
+        <div className="glass-panel rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left whitespace-nowrap">
               <thead className="text-xs text-secondary uppercase bg-white/5 border-b border-border">

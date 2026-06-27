@@ -8,6 +8,7 @@ export async function loginAdmin(email: string, password: string) {
       httpOnly: true,
       secure: true,
       sameSite: 'none',
+      partitioned: true,
       maxAge: 60 * 60 * 24 * 7, // 1 week
       path: '/',
     });
