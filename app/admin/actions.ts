@@ -6,7 +6,8 @@ export async function loginAdmin(email: string, password: string) {
   if (email === 'olusoga.aduloju@gmail.com' && password === 'michael@2006') {
     (await cookies()).set('admin_authenticated', 'true', {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: true,
+      sameSite: 'none',
       maxAge: 60 * 60 * 24 * 7, // 1 week
       path: '/',
     });

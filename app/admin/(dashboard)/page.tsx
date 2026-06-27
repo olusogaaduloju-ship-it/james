@@ -46,8 +46,8 @@ export default async function AdminDashboard() {
 
       <FadeIn delay={0.6}>
         <h2 className="text-xl font-display font-medium text-primary mb-6 tracking-tight">Recent Activity</h2>
-        <div className="glass-panel rounded-2xl overflow-hidden">
-          <table className="w-full text-sm text-left">
+        <div className="glass-panel rounded-2xl overflow-hidden overflow-x-auto">
+          <table className="w-full text-sm text-left whitespace-nowrap">
             <thead className="text-xs text-secondary uppercase bg-white/5 border-b border-border">
               <tr>
                 <th className="px-6 py-4 font-medium tracking-widest">Title</th>
