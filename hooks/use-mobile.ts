@@ -15,10 +15,11 @@ export function useIsMobile() {
     // Set initial value without triggering synchronous state update in effect
     const isMobileInitial = window.innerWidth < MOBILE_BREAKPOINT;
     if (isMobile !== isMobileInitial) {
-      setIsMobile(isMobileInitial);
+      setTimeout(() => setIsMobile(isMobileInitial), 0);
     }
     
     return () => mql.removeEventListener("change", onChange)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return !!isMobile

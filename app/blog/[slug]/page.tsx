@@ -70,7 +70,7 @@ export default async function BlogPost({ params }: Props) {
         </FadeIn>
         <FadeIn delay={0.2} direction="up">
           <p>
-            As we navigate the complexities of this topic, it's essential to remember that true understanding often comes not from immediate answers, but from sitting with the right questions. The pursuit of clarity is a journey—one that requires patience, observation, and an openness to unexpected perspectives.
+            As we navigate the complexities of this topic, it&apos;s essential to remember that true understanding often comes not from immediate answers, but from sitting with the right questions. The pursuit of clarity is a journey—one that requires patience, observation, and an openness to unexpected perspectives.
           </p>
         </FadeIn>
         <FadeIn delay={0.3} direction="up">

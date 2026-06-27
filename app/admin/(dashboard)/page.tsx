@@ -20,7 +20,7 @@ export default async function AdminDashboard() {
         <div className="flex justify-between items-center mb-8">
           <div>
             <h1 className="text-3xl font-display font-medium text-primary tracking-tight">Overview</h1>
-            <p className="text-secondary text-sm mt-1">Welcome back. Here's what's happening with your journal.</p>
+            <p className="text-secondary text-sm mt-1">Welcome back. Here&apos;s what&apos;s happening with your journal.</p>
           </div>
         </div>
       </FadeIn>

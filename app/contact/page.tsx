@@ -45,11 +45,11 @@ export default function ContactPage() {
           </div>
         </FadeIn>
         <FadeIn direction="right" delay={0.2}>
-          <h1 className="text-5xl md:text-7xl font-display font-medium mb-6 text-primary tracking-tight">Let's Connect</h1>
+          <h1 className="text-5xl md:text-7xl font-display font-medium mb-6 text-primary tracking-tight">Let&apos;s Connect</h1>
         </FadeIn>
         <FadeIn direction="right" delay={0.3}>
           <p className="text-secondary font-light text-xl leading-relaxed mb-16 max-w-lg">
-            Whether you're looking for a collaboration, have a question about an essay, or just want to explore spatial interfaces.
+            Whether you&apos;re looking for a collaboration, have a question about an essay, or just want to explore spatial interfaces.
           </p>
         </FadeIn>
 

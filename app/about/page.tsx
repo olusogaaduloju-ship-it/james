@@ -69,7 +69,7 @@ export default function AboutPage() {
           <FadeIn direction="up" delay={0.4}>
             <div className="glass-panel p-10 relative overflow-hidden group">
               <div className="absolute -right-20 -top-20 w-64 h-64 bg-white/5 rounded-full blur-[80px] group-hover:bg-white/10 transition-colors"></div>
-              <h3 className="text-3xl font-display font-medium mb-4 relative z-10 text-primary tracking-tight">Let's Collaborate</h3>
+              <h3 className="text-3xl font-display font-medium mb-4 relative z-10 text-primary tracking-tight">Let&apos;s Collaborate</h3>
               <p className="text-secondary mb-8 max-w-sm text-sm leading-relaxed relative z-10">
                 Available for ambitious projects that demand pixel-perfect precision and innovative design systems.
               </p>
