@@ -11,14 +11,22 @@ export async function updateSession(request: NextRequest) {
 
   const isConfigured = supabaseUrl && supabaseAnonKey && supabaseUrl !== 'YOUR_SUPABASE_URL' && supabaseUrl !== 'https://dummy.supabase.co';
 
+  const hasAdminCookie = request.cookies.get('admin_authenticated')?.value === 'true';
+
   // If trying to access admin without Supabase configured
-  if (request.nextUrl.pathname.startsWith('/admin') && !request.nextUrl.pathname.startsWith('/admin/login') && !isConfigured) {
+  if (request.nextUrl.pathname.startsWith('/admin') && !request.nextUrl.pathname.startsWith('/admin/login') && !isConfigured && !hasAdminCookie) {
     const url = request.nextUrl.clone()
     url.pathname = '/admin/login'
     return NextResponse.redirect(url)
   }
 
   if (!isConfigured) {
+    // Even if not configured, if they want to access admin and have the cookie, let them through
+    if (request.nextUrl.pathname === '/admin/login' && hasAdminCookie) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/admin'
+      return NextResponse.redirect(url)
+    }
     return supabaseResponse;
   }
 
@@ -48,7 +56,7 @@ export async function updateSession(request: NextRequest) {
 
   // Protect the admin routes
   if (request.nextUrl.pathname.startsWith('/admin') && !request.nextUrl.pathname.startsWith('/admin/login')) {
-    if (!user) {
+    if (!user && !hasAdminCookie) {
       // no user, redirect to login
       const url = request.nextUrl.clone()
       url.pathname = '/admin/login'
@@ -57,7 +65,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (request.nextUrl.pathname === '/admin/login') {
-    if (user) {
+    if (user || hasAdminCookie) {
       // already logged in, redirect to dashboard
       const url = request.nextUrl.clone()
       url.pathname = '/admin'

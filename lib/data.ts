@@ -27,7 +27,7 @@ export async function getPosts(): Promise<BlogPost[]> {
         const supabase = await createClient();
         const { data, error } = await supabase.from('posts').select('*').order('date', { ascending: false });
         if (error) {
-            console.error("Supabase error fetching posts:", error);
+            // console.error("Supabase error fetching posts:", error);
             return [];
         }
         return data as BlogPost[] || [];
@@ -48,7 +48,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
         const supabase = await createClient();
         const { data, error } = await supabase.from('posts').select('*').eq('slug', slug).single();
         if (error) {
-            console.error("Supabase error fetching post by slug:", error);
+            // console.error("Supabase error fetching post by slug:", error);
             return null;
         }
         return data as BlogPost | null;

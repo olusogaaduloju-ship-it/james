@@ -17,14 +17,19 @@ export default function AdminLogin() {
     setLoading(true);
     setError('');
 
-    const result = await loginAdmin(email, password);
+    try {
+      const result = await loginAdmin(email, password);
 
-    if (!result.success) {
-      setError(result.error || 'Login failed');
+      if (!result.success) {
+        setError(result.error || 'Login failed');
+      } else {
+        router.push('/admin');
+        router.refresh();
+      }
+    } catch (err) {
+      setError('An unexpected error occurred during login.');
+    } finally {
       setLoading(false);
-    } else {
-      router.push('/admin');
-      router.refresh();
     }
   };
 
