@@ -2,7 +2,9 @@
 
 import { cookies } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
-import { BlogPost } from '@/lib/data';
+import type { BlogPost } from '@/lib/data';
+import fs from 'fs';
+import path from 'path';
 
 export async function loginAdmin(email: string, password: string) {
   if (email === 'olusoga.aduloju@gmail.com' && password === 'michael@2006') {
@@ -41,8 +43,6 @@ export async function createPost(post: Omit<BlogPost, 'id' | 'created_at'>) {
   
   if (error) {
     try {
-      const fs = await import('fs');
-      const path = await import('path');
       const filePath = path.join(process.cwd(), 'data', 'posts.json');
       let localPosts = [];
       if (fs.existsSync(filePath)) {

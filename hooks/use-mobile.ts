@@ -11,7 +11,13 @@ export function useIsMobile() {
       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
     }
     mql.addEventListener("change", onChange)
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    
+    // Set initial value without triggering synchronous state update in effect
+    const isMobileInitial = window.innerWidth < MOBILE_BREAKPOINT;
+    if (isMobile !== isMobileInitial) {
+      setIsMobile(isMobileInitial);
+    }
+    
     return () => mql.removeEventListener("change", onChange)
   }, [])
 
