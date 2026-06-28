@@ -22,6 +22,12 @@ export async function loginAdmin(email: string, password: string) {
 }
 
 export async function logoutAdmin() {
+  try {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  } catch (e) {
+    console.error('Supabase signout failed:', e);
+  }
   (await cookies()).delete('admin_authenticated');
 }
 
@@ -37,13 +43,25 @@ export async function createPost(post: Omit<BlogPost, 'id' | 'created_at'>) {
   };
 
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from('posts')
-    .insert([newPost]);
   
-  if (error) {
+  let dbError = null;
+  let data = null;
+  
+  try {
+    const res = await supabase.from('posts').insert([newPost]);
+    data = res.data;
+    dbError = res.error;
+  } catch (e: any) {
+    dbError = { message: e.message };
+  }
+  
+  if (dbError || !process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL === 'https://dummy.supabase.co') {
     try {
-      const filePath = path.join(process.cwd(), 'data', 'posts.json');
+      const dirPath = path.join(process.cwd(), 'data');
+      if (!fs.existsSync(dirPath)) {
+        fs.mkdirSync(dirPath, { recursive: true });
+      }
+      const filePath = path.join(dirPath, 'posts.json');
       let localPosts = [];
       if (fs.existsSync(filePath)) {
         localPosts = JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -51,9 +69,9 @@ export async function createPost(post: Omit<BlogPost, 'id' | 'created_at'>) {
       localPosts.push(newPost);
       fs.writeFileSync(filePath, JSON.stringify(localPosts, null, 2));
       return { success: true, data: [newPost] };
-    } catch (e) {
+    } catch (e: any) {
       console.error('Failed to save to local storage:', e);
-      return { success: false, error: error.message };
+      return { success: false, error: dbError?.message || e.message };
     }
   }
   

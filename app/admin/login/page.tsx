@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FadeIn } from '@/components/FadeIn';
 import { loginAdmin } from '../actions';
+import { Loader2, CheckCircle2 } from 'lucide-react';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
   const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -22,13 +24,16 @@ export default function AdminLogin() {
 
       if (!result.success) {
         setError(result.error || 'Login failed');
+        setLoading(false);
       } else {
-        router.push('/admin');
-        router.refresh();
+        setSuccess(true);
+        setTimeout(() => {
+          router.push('/admin');
+          router.refresh();
+        }, 800); // Wait for success animation
       }
     } catch (err) {
       setError('An unexpected error occurred during login.');
-    } finally {
       setLoading(false);
     }
   };
@@ -57,7 +62,8 @@ export default function AdminLogin() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full bg-black/30 border border-border rounded-xl py-3 px-4 text-sm text-primary placeholder:text-secondary/50 focus:outline-none focus:border-white/30 transition-colors shadow-inner"
+                disabled={loading || success}
+                className="w-full bg-black/30 border border-border rounded-xl py-3 px-4 text-sm text-primary placeholder:text-secondary/50 focus:outline-none focus:border-white/30 transition-colors shadow-inner disabled:opacity-50"
                 placeholder="admin@example.com"
               />
             </div>
@@ -69,17 +75,34 @@ export default function AdminLogin() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full bg-black/30 border border-border rounded-xl py-3 px-4 text-sm text-primary placeholder:text-secondary/50 focus:outline-none focus:border-white/30 transition-colors shadow-inner"
+                disabled={loading || success}
+                className="w-full bg-black/30 border border-border rounded-xl py-3 px-4 text-sm text-primary placeholder:text-secondary/50 focus:outline-none focus:border-white/30 transition-colors shadow-inner disabled:opacity-50"
                 placeholder="••••••••"
               />
             </div>
             
             <button
               type="submit"
-              disabled={loading}
-              className="w-full bg-primary text-black py-3 rounded-xl hover:scale-[1.02] transition-transform font-medium text-sm disabled:opacity-70 disabled:hover:scale-100 mt-2"
+              disabled={loading || success}
+              className={`w-full py-3 rounded-xl transition-all font-medium text-sm flex justify-center items-center gap-2 mt-2 shadow-lg ${
+                success 
+                  ? 'bg-green-500 text-white scale-[1.02]' 
+                  : 'bg-primary text-black hover:scale-[1.02] disabled:opacity-70 disabled:hover:scale-100'
+              }`}
             >
-              {loading ? 'Authenticating...' : 'Sign In'}
+              {success ? (
+                <>
+                  <CheckCircle2 className="w-5 h-5 animate-in zoom-in duration-300" />
+                  Success
+                </>
+              ) : loading ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Authenticating...
+                </>
+              ) : (
+                'Sign In'
+              )}
             </button>
           </form>
         </div>

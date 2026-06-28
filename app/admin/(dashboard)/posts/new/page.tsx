@@ -20,25 +20,29 @@ export default function NewPostPage() {
     e.preventDefault();
     setIsSaving(true);
     
-    const result = await createPost({
-      title,
-      slug,
-      excerpt,
-      content,
-      category: 'Culture', // Default category
-      imageUrl: '', // Default image will be handled by action
-      author: 'Admin',
-      readTime: '5 min read',
-      date: new Date().toISOString().split('T')[0]
-    });
+    try {
+      const result = await createPost({
+        title,
+        slug,
+        excerpt,
+        content,
+        category: 'Culture', // Default category
+        imageUrl: '', // Default image will be handled by action
+        author: 'Admin',
+        readTime: '5 min read',
+        date: new Date().toISOString().split('T')[0]
+      });
 
-    setIsSaving(false);
-
-    if (result.success) {
-      router.push('/admin/posts');
-      router.refresh();
-    } else {
-      alert('Failed to create post: ' + result.error);
+      if (result.success) {
+        router.push('/admin/posts');
+        router.refresh();
+      } else {
+        alert('Failed to create post: ' + result.error);
+      }
+    } catch (err: any) {
+      alert('An unexpected error occurred: ' + err.message);
+    } finally {
+      setIsSaving(false);
     }
   };
 
