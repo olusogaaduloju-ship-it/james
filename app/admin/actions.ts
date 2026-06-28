@@ -23,7 +23,6 @@ export async function loginAdmin(email: string, password: string) {
           secure: true,
           sameSite: 'none',
           partitioned: true,
-          maxAge: 60 * 60 * 24 * 7, // 1 week
           path: '/',
         });
         return { success: true };
@@ -36,7 +35,6 @@ export async function loginAdmin(email: string, password: string) {
       secure: true,
       sameSite: 'none',
       partitioned: true,
-      maxAge: 60 * 60 * 24 * 7, // 1 week
       path: '/',
     });
     
@@ -48,7 +46,6 @@ export async function loginAdmin(email: string, password: string) {
         secure: true,
         sameSite: 'none',
         partitioned: true,
-        maxAge: 60 * 60 * 24 * 7, // 1 week
         path: '/',
       });
       return { success: true };

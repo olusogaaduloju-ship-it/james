@@ -7,8 +7,10 @@ export async function createClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-  if (!supabaseUrl || !supabaseAnonKey) {
-    console.warn('Supabase configuration is missing in environment variables.')
+  const isValidUrl = supabaseUrl && (supabaseUrl.startsWith('http://') || supabaseUrl.startsWith('https://'));
+
+  if (!isValidUrl || !supabaseAnonKey || supabaseUrl === 'YOUR_SUPABASE_URL') {
+    console.warn('Supabase configuration is missing or invalid in environment variables.')
     // Fallback to dummy values so build doesn't crash
     return createServerClient(
       'https://dummy.supabase.co',
